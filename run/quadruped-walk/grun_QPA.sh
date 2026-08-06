@@ -1,0 +1,27 @@
+python train_QPA.py \
+	env=quadruped_walk \
+	experiment=QPA-cam\
+	agent.params.actor_lr=0.0001 \
+	agent.params.critic_lr=0.0001 \
+	gradient_update=1 \
+	activation=tanh \
+	num_unsup_steps=9000 \
+	num_train_steps=750000 \
+	num_interact=30000 \
+	max_feedback=1000 \
+	reward_batch=100 \
+	reward_update=2000 \
+    teacher_beta=-1 \
+    teacher_gamma=1 \
+    teacher_eps_mistake=0 \
+    teacher_eps_skip=0 \
+    teacher_eps_equal=$4 \
+    segment=50 \
+    max_reward_buffer_size=10 \
+    data_aug_ratio=20 \
+    ensemble_size=1 \
+    explore=false \
+    her_ratio=0.5 \
+    wandb=false \
+    device='cuda' \
+	seed=$1 \

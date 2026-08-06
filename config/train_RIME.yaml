@@ -1,0 +1,87 @@
+experiment: RIME
+
+# wandb log (need to be specified manually)
+wandb: false
+wandb_project: RLHB
+wandb_entity:
+
+# reward learning
+segment: 50
+activation: tanh
+num_seed_steps: 1000
+num_unsup_steps: 9000
+num_interact: 20000
+reward_lr: 0.0003
+reward_batch: 100
+reward_update: 50
+least_reward_update: 5
+reset_update: 100
+topK: 5
+ensemble_size: 3
+max_feedback: 1000
+large_batch: 10
+label_margin: 0.0
+teacher_beta: -1
+teacher_gamma: 1
+teacher_eps_mistake: 0
+teacher_eps_skip: 0
+teacher_eps_equal: 0
+
+# RIME specific parameters
+threshold_variance: kl
+threshold_alpha: 1.0
+threshold_beta_init: 2.0
+threshold_beta_min: 0.1
+feed_type: 0  # 0: random, 1: uncertainty, 2: entropy
+
+# scheduling
+reward_schedule: 0
+gradient_update: 1
+num_train_steps: 500000
+replay_buffer_capacity: ${num_train_steps}
+
+# evaluation config
+eval_frequency: 50000
+num_eval_episodes: 10
+device: cuda
+
+# setups
+seed: 42
+
+# environment
+env: walker_walk
+
+# agent settings
+agent_name: sac
+discount: 0.99
+init_temperature: 0.1
+alpha_lr: 0.0001
+alpha_betas: [0.9, 0.999]
+actor_lr: 0.0005
+actor_betas: [0.9, 0.999]
+actor_update_frequency: 1
+actor_hidden_dim: 1024
+actor_hidden_depth: 2
+actor_log_std_bounds: [-5, 2]
+critic_lr: 0.0005
+critic_betas: [0.9, 0.999]
+critic_tau: 0.005
+critic_target_update_frequency: 2
+critic_hidden_dim: 1024
+critic_hidden_depth: 2
+learnable_temperature: true
+batch_size: 1024
+outer_weight: 0.1
+
+# log settings
+log_save_tb: false
+log_frequency: 1000
+
+# video recorder
+save_video: false
+
+# hydra configuration
+hydra:
+    name: ${env}
+    run:
+        dir: ./exp_RIME/${env}/maxFeedback${max_feedback}_numInteract${num_interact}_seed${seed}

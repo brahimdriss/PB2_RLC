@@ -1,0 +1,26 @@
+# PB2_RLC pip dependencies (Python 3.10, CUDA 12.1).
+# For a clean setup use setup_env.sh, which handles install order and the
+# vendored packages. This file lists the pip requirements for reference.
+#
+# Install PyTorch separately for your CUDA version, e.g.:
+#   conda install pytorch torchvision torchaudio pytorch-cuda=12.1 -c pytorch -c nvidia
+
+packaging
+dm_control
+mujoco
+gym==0.22.0
+gymnasium_robotics
+git+https://github.com/facebookresearch/hydra@0.11_branch
+tb-nightly
+termcolor
+wandb
+matplotlib
+pygame
+scikit-learn
+
+# Vendored, installed from the repo root:
+#   pip install -e custom_dmc2gym
+# (stable_baselines3, rlkit, custom_dmcontrol are imported directly, no install needed)
+
+# Optional (Meta-World envs only; not used by the paper):
+# metaworld
